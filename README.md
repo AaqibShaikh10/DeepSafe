@@ -13,12 +13,6 @@
 
 **Protect the Truth. Detect the Fake.**
 
-[Live Demo](#-demo) • [Features](#-features) • [Installation](#-installation) • [Usage](#-usage) • [API Documentation](#-api-documentation)
-
----
-
-<img src="frontend/src/assets/hero-robot.jpg" alt="DeepSafe Banner" width="700"/>
-
 </div>
 
 ---
