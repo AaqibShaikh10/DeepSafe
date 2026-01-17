@@ -445,7 +445,7 @@ This project is developed as a Final Year Project for educational purposes.
 
 ## 📧 Contact
 
-For questions or feedback, please reach out through the contact form on the application or create an issue on GitHub.
+For questions or feedback, please reach out via email: **aaqibshaikh300@gmail.com** or create an issue on GitHub.
 
 ---
 
