@@ -28,8 +28,10 @@ tf.config.optimizer.set_jit(False)
 tf.config.threading.set_intra_op_parallelism_threads(1)
 tf.config.threading.set_inter_op_parallelism_threads(1)
 
-from tensorflow.keras.preprocessing import image
-from tensorflow.keras.applications.xception import preprocess_input
+# Use tf_keras for Keras 2.x compatibility with legacy models
+import tf_keras
+from tf_keras.preprocessing import image
+from tf_keras.applications.xception import preprocess_input
 from django.shortcuts import render
 from django.core.files.storage import FileSystemStorage
 from django.conf import settings
@@ -57,12 +59,21 @@ def clear_memory():
         pass
 
 def load_model_from_hf():
+    # Load from local weights folder (offline-capable)
+    local_model_path = os.path.join(settings.BASE_DIR, 'models', 'weights', 'xception_deepfake.h5')
+    
+    if os.path.exists(local_model_path):
+        print(f"Loading XceptionNet model from local: {local_model_path}")
+        return tf_keras.models.load_model(local_model_path, compile=False)
+    
+    # Fallback to Hugging Face download if local not found
+    print("Local model not found, downloading from Hugging Face...")
     model_path = hf_hub_download(
         repo_id="abdulrehman77/deepfakedetection",
         filename="XSoftmax- 1st high P.h5",
         cache_dir=os.path.join(settings.BASE_DIR, 'models')
     )
-    return tf.keras.models.load_model(model_path, compile=False)
+    return tf_keras.models.load_model(model_path, compile=False)
 
 model = load_model_from_hf()
 
@@ -260,7 +271,7 @@ def evaluate_frames(directory, cancelled_flag=None):
         # Label for each frame (e.g., "Frame 1", "Frame 2", ...)
         frame_labels.append(f"Frame {idx + 1}")
 
-        if confidence >= 0.5:
+        if confidence >= 0.60:  # Raised threshold to reduce false positives
             results.append((filename, "Fake", confidence))
             fake_count += 1
             fake_series.append(1)
@@ -274,7 +285,7 @@ def evaluate_frames(directory, cancelled_flag=None):
     if num_frames > 0:
         average_confidence = total_confidence / num_frames
         display_confidence = round(average_confidence * 100, 2)
-        prediction_type = "Fake" if average_confidence >= 0.5 else "Real"
+        prediction_type = "Fake" if average_confidence >= 0.60 else "Real"  # Raised threshold
         overall_prediction = "The video is predicted as a deepfake." if prediction_type == "Fake" else "The video is predicted as real."
         overall_label = get_confidence_label(average_confidence, prediction_type)
     else:

@@ -27,11 +27,12 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-  
-    "app" # our app
+    "corsheaders",
+    "app"  # our app
 ]
 
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     'whitenoise.middleware.WhiteNoiseMiddleware',
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -64,12 +65,16 @@ TEMPLATES = [
 WSGI_APPLICATION = "deepfake_detector.wsgi.application"
 
 
-# Database
+# Database - PostgreSQL
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": "deepsafe",
+        "USER": "postgres",
+        "PASSWORD": "saqibtariq589",
+        "HOST": "localhost",
+        "PORT": "5432",
     }
 }
 
@@ -151,3 +156,20 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# CORS Settings for React Frontend
+CORS_ALLOW_ALL_ORIGINS = True  # For development - restrict in production
+CORS_ALLOW_CREDENTIALS = True
+
+# CSRF settings for API
+CSRF_TRUSTED_ORIGINS = [
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+    'http://localhost:8000',
+    'http://127.0.0.1:8000',
+]
+
+# Resend Email Configuration
+RESEND_API_KEY = 're_j3ErDzwe_BNrNWArfgD86sV8jhUWDdHPm'
+CONTACT_EMAIL = 'contact.deepsafe@gmail.com'
+

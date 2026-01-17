@@ -3,10 +3,16 @@ ImageHash==4.3.2
 numpy==1.26.4
 opencv-python-headless==4.8.0.76  # Use this instead of contrib
 Pillow==11.2.1
-tensorflow==2.10.1
+tensorflow==2.16.1
+tf-keras==2.16.0
 gunicorn==23.0.0
 whitenoise>=6.6.0
 requests
 huggingface_hub
 psutil
-
+django-cors-headers
+psycopg2-binary
+torch
+torchaudio
+soundfile
+librosa
