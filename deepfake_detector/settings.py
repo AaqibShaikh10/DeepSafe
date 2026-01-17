@@ -170,6 +170,6 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 # Resend Email Configuration
-RESEND_API_KEY = 're_j3ErDzwe_BNrNWArfgD86sV8jhUWDdHPm'
-CONTACT_EMAIL = 'contact.deepsafe@gmail.com'
+RESEND_API_KEY = 'your_resend_api_key_here'
+CONTACT_EMAIL = 'your_email_here'
 
